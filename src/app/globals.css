@@ -1,26 +1,65 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Font smoothing and base font styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-arial),serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  background-color: #fff;
+}
+
+/* Heading styles */
+h1, h2  {
+  /* font-weight: 800; */
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5em;
+}
+
+/* Make sure nav links inherit system font */
+nav a {
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: color 0.3s ease;
+}
+
+/* Smoother link interaction */
+a {
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+a:hover {
+  opacity: 0.85;
+}
+
+/* Image smoothing */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Button resets (still overridden by Tailwind but helps consistency) */
+button {
+  font-family: var(--font-body), system-ui, sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Utility helpers */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Optional: custom scrollbar for desktop polish */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #bbb;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #888;
 }
